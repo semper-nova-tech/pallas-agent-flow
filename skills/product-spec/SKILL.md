@@ -30,6 +30,9 @@ inspect:
 - `product/GLOSSARY.md`
 - existing files under `product/` and `docs/` that are clearly product or PRD
   documents
+- `product/sources/`: human-curated source material. Read and cite it; never
+  edit it
+- `product/log.md`: decisions and open questions from earlier PRDs and runs
 
 If the first three files do not exist, create them from the templates in
 `templates/product/`. Do not replace an existing file or silently rewrite
@@ -167,12 +170,22 @@ an approved commit.
 Keep approval status out of the PRD file so the approved commit stays byte-for-byte
 the approved text.
 
+## Distill on approval
+
+Right after the human approves, append one `prd-approved` entry to `product/log.md`
+per the [distill policy](../orchestrate-feature/references/distill.md): the human's
+exact approval text, every decision from `interview-decisions.md` with the section it
+changed, everything removed across drafts, and the open questions and risks still
+unresolved. Commit it alone as `prd(<feature-slug>): log v<n> approval`, after the
+approved commit, on the same branch.
+
 ## Outputs
 
 Create or update:
 
 - `product/prds/<feature-slug>.md` as the approved PRD, committed once per draft
 - `product/GLOSSARY.md` rows the PRD introduced
+- `product/log.md`: one `prd-approved` entry per approval
 - `.pallas-agent-flow/product-specs/<run-id>/` as ignored run evidence with only:
   - `interview-decisions.md`: decisions appended per round
   - `review-findings.md`: one entry per reviewed draft
@@ -181,7 +194,8 @@ Create or update:
 
 The final report must state one of:
 
-- `approved` — exact PRD path, version, and commit or hash approved
+- `approved` — exact PRD path, version, and commit or hash approved, and the log
+  entry commit
 - `awaiting-human-review` — exact draft and approval action required
 - `clarification-required` — the smallest unanswered product decisions
 - `blocked` — missing repository access or required context
@@ -190,7 +204,7 @@ After approval, hand `path@commit` to `orchestrate-feature`; do not invoke it
 automatically unless the human explicitly requests implementation.
 
 The approved PRD is on the current branch only. Another machine cannot see it
-until `product/prds/<feature-slug>.md` and the glossary or persona rows this
-interview changed are on the repository's default branch. Tell the human that
+until `product/prds/<feature-slug>.md`, its `product/log.md` entry, and the glossary
+or persona rows this interview changed are on the repository's default branch. Tell the human that
 the next step is a commit or pull request onto that branch. Do not push or open
 the pull request unless they ask. `project-manager` is what reads that branch.

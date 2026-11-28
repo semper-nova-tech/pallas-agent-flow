@@ -68,6 +68,9 @@ Before writing:
 14. Promote glossary rows that other features will reuse to `product/GLOSSARY.md` when
     that file exists, listing the rows promoted.
 15. Identify the smallest next action for every blocker and every unbuilt unit.
+16. Draft the product log entry per the
+    [distill policy](../orchestrate-feature/references/distill.md), with the outcome as
+    its event.
 
 ## Output contract
 
@@ -95,6 +98,7 @@ Outcome: completed | partially-completed | parked | pivoted | abandoned | blocke
 ## Open questions
 ## Risks, blockers, and next actions
 ## Deferred and out-of-scope work
+## Product log entry
 ## Artifact index
 ```
 
@@ -113,7 +117,7 @@ executive summary to ten bullets or fewer. Copy the Where things stand table fro
 ## Return
 
 Return the overall outcome, ordered PR list, glossary mismatches, critical evidence,
-unresolved blockers, and the readable final-report path. State whether commits, pushes,
+unresolved blockers, the product log entry, and the readable final-report path. State whether commits, pushes,
 PR creation, merges, deployment, and hosted validation occurred; never imply external
 actions without evidence.
 

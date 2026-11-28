@@ -178,6 +178,10 @@ unbuilt units is `parked` and gets a report. Report each unit, checks, Ponytail
 findings, glossary reconciliation, unresolved risks, deferred work, artifact paths,
 blocked recovery actions, and where the accurate end-state description now lives.
 
+Then append the report's product log entry to `product/log.md` per the
+[distill policy](references/distill.md) and commit it on the planning branch. A run
+is not closed until its entry is committed.
+
 ## Approval and execution rules
 
 - No sequencing or build before explicit human approval of the Ponytail-approved
