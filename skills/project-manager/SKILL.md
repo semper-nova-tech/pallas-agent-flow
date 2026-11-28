@@ -22,9 +22,13 @@ Use the same product root as `product-spec`, usually `product/`.
 | `roadmap.md` | Strategic direction: where the product is going | Leave it alone during a status harvest. Several PRDs may sit in Now together. Rewrite the whole file only when one PRD is completed, or when the human changes direction. The rewrite drops the finished slug and keeps every slug that is still in progress or still an idea. |
 | `in-progress.md` | Harvested status | Replace the whole file on every run. |
 | `completed-prds.md` | Ledger of finished PRDs | Append one row. Do not rewrite earlier rows. |
+| `log.md` | Product log: decisions, approvals, and open questions distilled from finished runs | Read only. The distill step appends to it ([distill policy](../orchestrate-feature/references/distill.md)). |
+| `sources/` | Human-curated source material the PRDs are built on | Read only. Create `sources/README.md` when missing. Never create, edit, move, or delete any other file in it unless the human asks for that specific file. |
 
 Create a missing file from `templates/product/ROADMAP.md`,
-`templates/product/IN_PROGRESS.md`, or `templates/product/COMPLETED_PRDS.md`.
+`templates/product/IN_PROGRESS.md`, `templates/product/COMPLETED_PRDS.md`,
+`templates/product/LOG.md`, or `templates/product/SOURCES_README.md` (as
+`sources/README.md`).
 Do not invent Direction, Now, Next, or Later. If the roadmap has no items, say
 so and ask.
 
@@ -61,7 +65,10 @@ out other branches, create worktrees, push, or open a pull request.
 3. List committed portfolio paths without checking them out:
    `git ls-tree -r --name-only <origin/default> -- product docs/features`.
    Read each `product/prds/*.md` and each `docs/features/*/README.md` `Status:`
-   line with `git show <origin/default>:<path>`.
+   line with `git show <origin/default>:<path>`. For each PRD, check that
+   `product/log.md` on the default branch has an entry heading naming its slug.
+   A PRD with none gets the extra next step: distill on the machine that holds
+   its run root, per the [distill policy](../orchestrate-feature/references/distill.md).
 4. List local worktrees with `git worktree list --porcelain`. In each worktree,
    note branch, dirty state, and any `product/prds/*.md` or
    `docs/features/<slug>/` files. A pack with no `sequence.md`, a `Status:` of

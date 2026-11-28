@@ -49,6 +49,9 @@ artifacts use these names and no synonyms.
 | Roadmap | `product/roadmap.md` in the target repository; strategic direction. Several PRDs may be current. Rewritten whole only when one PRD is completed, keeping the others | backlog, status board |
 | In progress | `product/in-progress.md`; status harvested by `project-manager` and replaced every run | status log, kanban |
 | Completed PRDs | `product/completed-prds.md`; append-only ledger of finished PRDs | archive, changelog |
+| Product log | `product/log.md`; append-only record of distilled decisions, approvals, and open questions, one entry per approved PRD or finished run | decision log (reserved for run evidence), history, journal |
+| Sources | `product/sources/`; human-curated source material agents read and cite but never edit | raw, research folder, references |
+| Distill | The step that copies decisions, approvals, removals, and open questions from the run root into the product log at approval or a terminal state | cleanup, archive, summarize |
 
 ## Reserved ID prefixes
 
