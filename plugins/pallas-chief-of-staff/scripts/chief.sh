@@ -176,10 +176,16 @@ cmd_source() {
         linear) [[ -n "$spec" ]] || usage ;;
         *) usage ;;
       esac
-      local id
-      id="$kind-$(basename "${path:-$spec}" | tr -c 'a-zA-Z0-9\n' '-' | tr 'A-Z' 'a-z' | sed 's/-*$//')"
+      # Name a file source (a roadmap) after its repository, so two repos'
+      # product/roadmap.md do not share an id and replace each other.
+      local id name="${path:-$spec}"
+      if [[ -n "$path" && -f "$path" ]]; then
+        name="$(git -C "$(dirname "$path")" rev-parse --show-toplevel 2>/dev/null || dirname "$path")"
+      fi
+      name="$(basename "$name")"
+      id="$kind-$(printf '%s' "$name" | tr -c 'a-zA-Z0-9' '-' | tr 'A-Z' 'a-z' | sed 's/-*$//')"
       jq --arg id "$id" --arg kind "$kind" --arg path "$path" --arg spec "$spec" \
-         --arg label "${label:-$(basename "${path:-$spec}")}" --arg at "$(now_iso)" \
+         --arg label "${label:-$name}" --arg at "$(now_iso)" \
         '.sources |= (map(select(.id != $id)) + [{id: $id, kind: $kind,
             path: (if $path == "" then null else $path end),
             spec: (if $spec == "" then null else $spec end), label: $label, added_at: $at}])' \
@@ -280,7 +286,7 @@ pull_roadmap() {
     --argjson now "$(section_slugs Now)" --argjson next "$(section_slugs Next)" --argjson later "$(section_slugs Later)" \
     --arg mtime "$(date -u -r "$f" +%Y-%m-%dT%H:%M:%SZ)" \
     --arg inprog "$inprog" --arg inprog_harvested "$([[ -n "$inprog" ]] && grep -m1 '^Harvested:' "$inprog" | sed 's/^Harvested: *//' || true)" \
-    --arg ledger "$ledger" --argjson ledger_rows "$([[ -n "$ledger" ]] && grep -c '^| [0-9]' "$ledger" || echo 0)" \
+    --arg ledger "$ledger" --argjson ledger_rows "$(n=0; [[ -n "$ledger" ]] && n="$(grep -c '^| [0-9]' "$ledger")"; echo "${n:-0}")" \
     --argjson paf "$(jq '.tools.pallas_agent_flow.available // false' "$TOOLS" 2>/dev/null || echo false)" \
     '$s + {now: $now, next: $next, later: $later, roadmap_mtime: $mtime,
            in_progress: (if $inprog == "" then null else {path: $inprog, harvested: $inprog_harvested} end),
