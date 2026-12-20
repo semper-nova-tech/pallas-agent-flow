@@ -5,6 +5,14 @@ dependency bumps, CI triage, audits, and doc fixes. Work that needs a PR sequenc
 changes a shared contract belongs in Pallas Agent Flow, and `quick-change` hands it
 off.
 
+Both skills work to the same [code shape](skills/diff-code-review/references/code-shape.md)
+as Pallas Agent Flow: pure, functional code; one entry point per feature that holds
+every side effect, each with a comment saying why; no side effects in shared code; no
+hidden dependency injection. `quick-change` reads the domain before it edits (which
+library is the home, where the entry point is, whether something existing already does
+the job) and then makes the smallest change that fits. When code nearby breaks the
+shape it leaves it alone and suggests the small change that would fix it.
+
 | Role | Model | Job |
 | --- | --- | --- |
 | Main session | Sonnet | Builds and applies changes |
@@ -28,14 +36,17 @@ the same slash command.
 
 `/pallas-quick:diff-code-review <PR number, URL, or branch>` reviews one change without
 touching your checkout. It pulls the change into a worktree, diagrams the changed code by
-package, reviews it for architectural simplicity and naming, and writes a rename and
-simplification table plus line-by-line comments. It posts to the PR only after you pick
+package, and reviews it through three lenses. The domain lens comes first: is the code
+in the library that owns it, does an existing model already cover it, are side effects
+at the edge of the feature with a comment saying why, and is there any hidden
+dependency injection. Then simplicity and naming. It writes a domain read, one table of
+small suggested changes, and line-by-line comments. It posts to the PR only after you pick
 one root-level comment or line-by-line comments. It never edits the code under review.
 
 | Role | Model | Job |
 | --- | --- | --- |
 | Main session | any | Pulls, diagrams, verifies findings, and posts on your answer |
-| `review-diff-lens` | Opus | Reviews the diff for simplicity or for naming |
+| `review-diff-lens` | Opus | Reviews the diff for domain, simplicity, or naming |
 | `map-repo`, `find-call-sites` | Haiku | Package boundaries and callers of renamed exports |
 
 It uses two optional tools when they are installed and names any that are missing:

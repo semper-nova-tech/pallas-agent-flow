@@ -6,86 +6,74 @@ artifacts use these names and no synonyms.
 | Term | Meaning | Avoid |
 | --- | --- | --- |
 | Run | One execution of Pallas Agent Flow for one ticket or PRD, identified by a run-id | job, session, flow instance |
-| Run root | `.pallas-agent-flow/runs/<run-id>/` in the target repository; gitignored run machinery | run folder, run dir |
-| Published pack | The committed review surface under `docs/features/<feature-slug>/` | review pack, docs pack, staging copy |
+| Run root | `.pallas-agent-flow/runs/<run-id>/` in the target repository; gitignored | run folder, run dir |
 | Ticket | The issue the run delivers, written as `<KEY>-<number>` | story, task |
-| Feature slug | Lowercase purpose slug derived from the ticket title; used in the run-id, published pack path, and artifact names | project slug, run slug |
-| Frontier item | The smallest observable difference between current and requested behavior, found by `review-prd` | gap, delta item |
-| Requirement | A named `MODEL`, `CONTRACT`, `STATE`, or `BEHAVIOR` change with acceptance checks, produced by `plan-requirements` | spec item, story |
-| Technical spec | `technical-spec.md` in the published pack; the only requirements document | requirements doc, run requirements |
-| Architecture overview | `architecture-overview.md` in the published pack; today and after, models, contracts, diagrams | design doc |
-| Systems summary | `README.md` in the published pack | overview, summary page |
-| Feature glossary | `glossary.md` in the published pack; the naming contract for every boundary-crossing term | terms list, dictionary |
-| Term | One row of a glossary: a name, its meaning, and every surface it appears on | concept, entity |
-| Surface | A place a term appears: model type, function, module, wire name, document heading | spelling, variant |
-| Sequence | `sequence.md` in the published pack; PR order and dependency graph | plan, DAG doc |
-| Pull request (PR) | One area-scoped, reviewable unit of implementation with a display name and sequence number | unit, work item, packet |
-| PR note | `prs/<nn>-<domain>-<purpose-slug>.md` in the published pack; one screen describing a PR's slice | PR doc, PR summary |
-| Packet | A bounded context document handed to one worker; build packets live under `pull-requests/` in the run root | brief, prompt, task |
-| Build report | `pull-requests/<nn>-<domain>-<purpose-slug>-build.md`; one per build attempt | build log, builds file |
-| Ponytail review | The adversarial review, run `pre-build` on the spec set and `post-build` on each PR diff | lint, leanness pass, over-building review |
-| Approval checkpoint | A pause where only a human may record `approved`, `changes-requested`, or `rejected` | gate, approval gate, pause |
-| Human review record | `human-reviews/<action>-<subject-slug>.md`; one file per checkpoint decision | approval file, review log |
-| Decision | A named, numbered product or technical choice with its consequence | choice, answer |
-| Open question | A question no artifact can answer yet, with a stable `Q-` slug | TBD, unknown (reserved for evidence) |
-| Realignment | The `realign-run` record of a human change, its impact, and the next checkpoint | pivot doc, re-plan |
-| Alias | A row in `aliases.md` mapping an old name or path to its replacement | rename record |
-| Invalidation | A row in `invalidations.md` stating what changed, what can no longer be trusted, and what must be reviewed again | stale marker |
-| Candidate | An artifact version written by a worker and not yet accepted | draft |
-| Accepted | An artifact version the orchestrator has verified; immutable from then on | approved (reserved for humans) |
-| Approved | A checkpoint decision recorded by a human for exact artifact versions | accepted (reserved for the orchestrator) |
-| Superseded | An accepted version replaced by a later accepted version | archived, old |
-| Invalidated | An accepted version that can no longer be trusted and has no accepted replacement yet | stale |
-| Guidance manifest | `guidance/<pr-id>.md`; applicable repository instructions by tracked path and hash | rules list |
-| Verification access | The MCP servers and commands a builder may call to verify against live systems | tool allowlist |
-| Area | `frontend`, `backend`, or `infrastructure`; every PR and requirement has exactly one | domain, layer, stack |
-| Owner | The area or team responsible for a requirement, document, or term | assignee |
-| Display name | The short human-readable name every record leads with | title, label |
-| Internal ID | The stable identifier kept as metadata for traceability | key, ref |
+| Feature slug | Lowercase purpose slug derived from the ticket title; used in the run-id and the domain model path | project slug, run slug |
+| Domain model | `docs/features/<feature-slug>/domain-model.md`; the one planning document a human approves. Existing systems, model verdicts, the input and output map, names, and the pull request order | technical spec, design doc, plan, architecture overview |
+| Existing system | A library or folder the change touches or reads from, described with its technical state, inputs, outputs, side effects, and shape | component, module (reserved for code) |
+| Kind | `feature` or `shared`; every existing system and every new library is exactly one | layer, tier |
+| Feature code | Code that adds net-new functionality or makes a meaningful change across systems; it has one entry point | service, controller |
+| Shared code | Models, mappers, helpers, and utils; it has no side effects | common, core |
+| Entry point | The one top-level function of feature code that receives all control flow and performs its side effects, each with a comment | handler, facade, orchestrator (reserved for the role) |
+| Side effect | Anything other than computing a return value from arguments | I/O, impurity |
+| Edge | Where side effects are allowed: the entry point of feature code and nowhere else | boundary, shell |
+| Code shape | The rules in `code-shape.md`: pure functional code, one edge per feature, no invented dependency inversion | style guide, conventions |
+| Shape | The type of a model, written as code | schema, structure |
+| Verdict | The answer for one model: `reuse`, `map`, `change-signature`, `change-shape`, or `new` | decision (reserved), outcome |
+| Mapper | A pure function from an existing output type to an existing input type | adapter, converter, transformer |
+| Input and output map | The table in the domain model that follows data hop by hop from where it enters to where it leaves | data flow, pipeline |
+| Seam | A hop in the map where the types on both sides are fixed by the model; pull requests are cut at seams | boundary, interface, contract |
+| Pull request | The work between seams, with a verb-first name, one kind, and a place in the order | unit, work item, packet |
+| Kind of pull request | One of Add, Add an entry point nobody calls, Replace, Connect; see `pull-request-kinds.md` | type, phase, layer |
+| Nothing extra | The rule that a pull request holds what its kind and the model give it and nothing in the middle or around that | scope discipline |
+| Write once | The rule that a pull request does not rework what an earlier pull request in the same run wrote | immutability |
+| Build report | `pull-requests/<nn>-<name-slug>.md` in the run root; the builder's report, then the review | build log |
+| Ponytail review | The adversarial review of one built diff against the domain model and the code shape | lint, pre-build review |
+| Approval | A human's recorded `approved` for one exact hash of the domain model | sign-off, gate |
+| Stale | A pull request the model changed under, not yet rebuilt or confirmed | invalidated, superseded |
+| Decision | A choice about the run, known by what was decided, with its consequence | choice, answer |
+| Requirements against what exists | The first table of the domain model: each functional requirement and acceptance criterion of the product spec, the existing code that bears on it, whether new code is needed, where it goes and why, and the pull request that delivers it | traceability matrix, coverage |
+| Design review | The approval of the domain model, where the human reads the requirements against what exists and decides whether each piece of code needs to exist and where | sign-off, gate |
+| Open question | A question the code and the product spec cannot answer, known by a short form of the question | to be decided, unknown |
+| Published-pack mode | Where the domain model lives: `committed`, `local`, or `none` | docs mode |
 | Preset | A named policy in `config/presets.json`: harness, checkpoints, published-pack mode, roles | profile, config |
+| Role | `orchestrator`, `domain-modeler`, `builder`, or `ponytail` | agent type, worker type |
 | Harness | The agent runtime executing the skills: Cursor or Claude Code | platform, client |
 | Adapter | An execution backend for workers, `native` or `herdr` | runner |
-| Viewer tab | A named Herdr tab the orchestrator or a human-facing skill opens so a person can read an artifact, diagram, or diff; see the terminal tools policy | window, popup, preview |
+| Viewer tab | A named Herdr tab the orchestrator or a human-facing skill opens so a person can read a file, diagram, or diff; see the terminal tools policy | window, popup, preview |
 | Roadmap | `product/roadmap.md` in the target repository; strategic direction. Several PRDs may be current. Rewritten whole only when one PRD is completed, keeping the others | backlog, status board |
 | In progress | `product/in-progress.md`; status harvested by `project-manager` and replaced every run | status log, kanban |
 | Completed PRDs | `product/completed-prds.md`; append-only ledger of finished PRDs | archive, changelog |
-| Product log | `product/log.md`; append-only record of distilled decisions, approvals, and open questions, one entry per approved PRD or finished run | decision log (reserved for run evidence), history, journal |
+| Product log | `product/log.md`; append-only record of distilled decisions, approvals, and open questions, one entry per approved PRD or closed run | decision log, history, journal |
 | Sources | `product/sources/`; human-curated source material agents read and cite but never edit | raw, research folder, references |
-| Distill | The step that copies decisions, approvals, removals, and open questions from the run root into the product log at approval or a terminal state | cleanup, archive, summarize |
+| Distill | The step that copies decisions, approvals, removals, and open questions from the run root into the product log at approval or when a run closes | cleanup, archive, summarize |
 
-## Reserved ID prefixes
+## Machine identifiers
 
-One prefix per record type. A run never introduces a second scheme.
+People refer to everything by name, without abbreviations; see the human-readable output
+policy. These are the only identifiers, and they appear in fields, paths, and commands,
+never as the subject of a sentence.
 
-| Prefix | Record | Example |
-| --- | --- | --- |
-| `FR-` | Frontier item | `FR-resolve-page-place` |
-| `MODEL-`, `CONTRACT-`, `STATE-`, `BEHAVIOR-` | Requirement, by type | `CONTRACT-find-sale-comps` |
-| `PRF-` | PRD review finding | `PRF-003` |
-| `PT-` | Ponytail finding | `PT-007` |
-| `D-` | Decision | `D-012` |
-| `Q-` | Open question | `Q-export-formats` |
-| `HR-` | Human review record | `HR-004` |
-| `RA-` | Realignment | `RA-002` |
-| `INV-` | Invalidation | `INV-005` |
-| `DISC-` | Discovery report | `DISC-backend` |
-| `PR-` | Pull request and its packet, build, and review | `PR-02` |
+| Identifier | Where it appears |
+| --- | --- |
+| Run identifier, `<yyyy-mm-dd>-<ticket>-<feature-slug>` | the run root path and `run.md` |
+| Feature slug | paths, branch names, viewer tab labels |
+| Two-digit order | pull request file names and branch names |
+| Hash | the approved version of the domain model or product spec |
 
 ## Status vocabularies
 
 | Record | Allowed values |
 | --- | --- |
-| `run.md` status | `active`, `awaiting-human-review`, `realigning`, `blocked`, `parked`, `pivoted`, `abandoned`, `completed`, `failed` |
-| Artifact index status | `complete`, `accepted`, `approved`, `invalidated`, `superseded`, `blocked` |
-| Human review decision | `approved`, `changes-requested`, `rejected` |
-| Worker outcome | `complete`, `clarification-required`, `changes-required`, `blocked` |
-| Ponytail outcome | `accepted`, `changes-required`, `blocked` |
-| Unit state | `planned`, `ready`, `building`, `in-review`, `repairing`, `accepted`, `merged`, `abandoned`, `blocked` |
-| Published `Status:` line | `planned`, `in-progress`, `shipped`, `pivoted`, `abandoned` |
+| `run.md` status | `modeling`, `awaiting-approval`, `building`, `blocked`, `parked`, `completed`, `abandoned` |
+| Domain model `Status:` line | `draft`, `approved`, `shipped`, `parked`, `abandoned` |
+| Kind of pull request | `Add`, `Add an entry point nobody calls`, `Replace`, `Connect` |
+| Model verdict | `reuse`, `map`, `change-signature`, `change-shape`, `new` |
+| Code shape | `conforms`, `violates` |
+| Function | `pure`, `edge` |
+| Pull request state | `planned`, `building`, `in-review`, `accepted`, `merged`, `stale`, `blocked` |
+| Build outcome | `ready-for-review`, `blocked`, `failed` |
+| Ponytail outcome | `accepted`, `changes-required` |
+| Worker status | `complete`, `blocked` |
+| Stale-branch proposal | `keep`, `rebase`, `rebuild` |
 | Portfolio mode | `idea`, `drafting`, `ready`, `discovery`, `building`, `blocked` — `in-progress.md` only |
-| Glossary term status | `existing`, `new`, `renamed`, `retired` |
-| Realignment class | `rename-only`, `requirement`, `contract-model-state-behavior-design`, `sequencing`, `scope` |
-| Realignment impact | `none`, `label-refresh`, `revalidate`, `regenerate` |
-| Existing-build proposal | `keep`, `rebase`, `replace`, `cancel` |
-
-Any other word is a defect the orchestrator rejects before a checkpoint.

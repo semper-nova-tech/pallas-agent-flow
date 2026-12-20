@@ -5,14 +5,17 @@
   "description": "Model routing and execution policy for Pallas Agent Flow roles.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "presets"],
+  "required": [
+    "version",
+    "presets"
+  ],
   "properties": {
     "$schema": {
       "type": "string"
     },
     "version": {
       "type": "integer",
-      "const": 1
+      "const": 2
     },
     "presets": {
       "type": "object",
@@ -47,7 +50,15 @@
     "preset": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["label", "description", "harness", "mode", "approvalCheckpoints", "publishedPack", "roles"],
+      "required": [
+        "label",
+        "description",
+        "harness",
+        "mode",
+        "approvalCheckpoints",
+        "publishedPack",
+        "roles"
+      ],
       "properties": {
         "label": {
           "type": "string",
@@ -58,17 +69,28 @@
           "minLength": 1
         },
         "harness": {
-          "enum": ["cursor", "claude"]
+          "enum": [
+            "cursor",
+            "claude"
+          ]
         },
         "mode": {
-          "enum": ["normal", "heavy", "simple"]
+          "enum": [
+            "normal",
+            "heavy",
+            "simple"
+          ]
         },
         "approvalCheckpoints": {
           "$ref": "#/$defs/approvalCheckpoints"
         },
         "publishedPack": {
-          "description": "Where the published review pack lives: committed to the target repository, kept local and git-excluded, or not minted.",
-          "enum": ["committed", "local", "none"],
+          "description": "Where the domain model lives: committed to the target repository, kept local and git-excluded, or written at the run root.",
+          "enum": [
+            "committed",
+            "local",
+            "none"
+          ],
           "default": "committed"
         },
         "roles": {
@@ -76,33 +98,23 @@
           "additionalProperties": false,
           "required": [
             "orchestrator",
-            "prd-reviewer",
-            "discovery-frontend",
-            "discovery-backend",
-            "discovery-infra",
-            "requirements-planner",
-            "realign-run",
-            "ponytail",
-            "pr-sequencer",
-            "builder-frontend",
-            "builder-backend",
-            "builder-infra",
-            "final-reporter"
+            "domain-modeler",
+            "builder",
+            "ponytail"
           ],
           "properties": {
-            "orchestrator": { "$ref": "#/$defs/role" },
-            "prd-reviewer": { "$ref": "#/$defs/role" },
-            "discovery-frontend": { "$ref": "#/$defs/role" },
-            "discovery-backend": { "$ref": "#/$defs/role" },
-            "discovery-infra": { "$ref": "#/$defs/role" },
-            "requirements-planner": { "$ref": "#/$defs/role" },
-            "realign-run": { "$ref": "#/$defs/role" },
-            "ponytail": { "$ref": "#/$defs/role" },
-            "pr-sequencer": { "$ref": "#/$defs/role" },
-            "builder-frontend": { "$ref": "#/$defs/role" },
-            "builder-backend": { "$ref": "#/$defs/role" },
-            "builder-infra": { "$ref": "#/$defs/role" },
-            "final-reporter": { "$ref": "#/$defs/role" }
+            "orchestrator": {
+              "$ref": "#/$defs/role"
+            },
+            "domain-modeler": {
+              "$ref": "#/$defs/role"
+            },
+            "builder": {
+              "$ref": "#/$defs/role"
+            },
+            "ponytail": {
+              "$ref": "#/$defs/role"
+            }
           }
         }
       }
@@ -110,17 +122,18 @@
     "approvalCheckpoints": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["technical-requirements", "pr-sequence"],
+      "required": [
+        "domain-model",
+        "each-pr"
+      ],
       "properties": {
-        "technical-requirements": {
-          "type": "boolean"
-        },
-        "pr-sequence": {
-          "type": "boolean"
+        "domain-model": {
+          "description": "Always true: nothing builds from an unapproved domain model.",
+          "const": true
         },
         "each-pr": {
-          "type": "boolean",
-          "default": true
+          "description": "Pause for the human before each pull request is built.",
+          "type": "boolean"
         }
       }
     },
@@ -132,8 +145,7 @@
         "models",
         "effort",
         "concurrency",
-        "retry",
-        "reviewLoop"
+        "retry"
       ],
       "properties": {
         "label": {
@@ -161,12 +173,19 @@
         },
         "effort": {
           "description": "Requested reasoning effort passed by the orchestrator.",
-          "enum": ["low", "medium", "high", "max"]
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "max"
+          ]
         },
         "concurrency": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["maxInstances"],
+          "required": [
+            "maxInstances"
+          ],
           "properties": {
             "maxInstances": {
               "type": "integer",
@@ -178,7 +197,10 @@
         "retry": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["maxAttempts", "backoff"],
+          "required": [
+            "maxAttempts",
+            "backoff"
+          ],
           "properties": {
             "maxAttempts": {
               "type": "integer",
@@ -186,29 +208,11 @@
               "maximum": 5
             },
             "backoff": {
-              "enum": ["none", "linear", "exponential"]
-            }
-          }
-        },
-        "reviewLoop": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["enabled", "maxCycles", "reviewers"],
-          "properties": {
-            "enabled": {
-              "type": "boolean"
-            },
-            "maxCycles": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 5
-            },
-            "reviewers": {
-              "type": "array",
-              "uniqueItems": true,
-              "items": {
-                "enum": ["prd-reviewer", "ponytail"]
-              }
+              "enum": [
+                "none",
+                "linear",
+                "exponential"
+              ]
             }
           }
         }

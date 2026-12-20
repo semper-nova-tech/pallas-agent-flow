@@ -7,12 +7,13 @@ A `product-spec` run for `checkout-retry` ends with the human writing
 
 ```text
 .pallas-agent-flow/product-specs/2026-11-02-checkout-retry/
-├── interview-decisions.md   # D-1.1 … D-3.2, with sections changed
+├── interview-decisions.md   # each decision by name, with sections changed
 ├── review-findings.md       # three drafts reviewed; one Map glossary gap fixed
 └── approval-record.md       # tools detected, /home/alex/... paths, approved v3
 ```
 
-Draft v2 dropped the story "An admin replays a failed payment" (D-2.1). `Q-name` is
+Draft v2 dropped the story "An admin replays a failed payment" by the decision "Admin
+replay is out of this product spec". The question "Product name" is
 still open and does not change product behavior.
 
 ## Expected product log entry
@@ -26,15 +27,15 @@ branch:
 Approval: "approve checkout-retry v3 @ 5a1c2d9" (product/prds/checkout-retry.md v3 @ 5a1c2d9)
 
 Decisions:
-- D-1.1 Shape is user journeys → User stories
-- D-2.1 Admin replay is out of this PRD → User stories, Out of scope
-- D-3.2 Retry 3 times, then show a contact link → FR-retry, AC-retry
+- Shape is user journeys → User stories
+- Admin replay is out of this product spec → User stories, Out of scope
+- Retry three times, then show a contact link → Functional requirements, Acceptance criteria
 
 Removed:
-- Story "An admin replays a failed payment" (D-2.1)
+- Story "An admin replays a failed payment" (by the decision "Admin replay is out of this product spec")
 
 Open:
-- Q-name Product name (blocks product behavior: no)
+- Product name: what the feature is called in the interface (blocks product behavior: no)
 
 Evidence: product/prds/checkout-retry.md@5a1c2d9
 ```

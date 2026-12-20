@@ -1,6 +1,6 @@
 {
   "$schema": "./presets.schema.json",
-  "version": 1,
+  "version": 2,
   "presets": {
     "cursor.normal": {
       "label": "Cursor · Normal",
@@ -8,8 +8,7 @@
       "harness": "cursor",
       "mode": "normal",
       "approvalCheckpoints": {
-        "technical-requirements": true,
-        "pr-sequence": true,
+        "domain-model": true,
         "each-pr": true
       },
       "publishedPack": "committed",
@@ -27,15 +26,10 @@
           "retry": {
             "maxAttempts": 2,
             "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
           }
         },
-        "prd-reviewer": {
-          "label": "PRD Reviewer",
+        "domain-modeler": {
+          "label": "Domain Modeler",
           "models": [
             "grok-4.7-high-fast",
             "composer-2.5-fast"
@@ -47,117 +41,25 @@
           "retry": {
             "maxAttempts": 2,
             "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
           }
         },
-        "discovery-frontend": {
-          "label": "Frontend Discovery",
+        "builder": {
+          "label": "Builder",
           "models": [
             "composer-2.5-fast",
             "grok-4.7-high-fast"
-          ],
-          "effort": "low",
-          "concurrency": {
-            "maxInstances": 2
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "discovery-backend": {
-          "label": "Backend Discovery",
-          "models": [
-            "composer-2.5-fast",
-            "grok-4.7-high-fast"
-          ],
-          "effort": "low",
-          "concurrency": {
-            "maxInstances": 2
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "discovery-infra": {
-          "label": "Infrastructure Discovery",
-          "models": [
-            "composer-2.5-fast",
-            "grok-4.7-high-fast"
-          ],
-          "effort": "low",
-          "concurrency": {
-            "maxInstances": 2
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "requirements-planner": {
-          "label": "Requirements Planner",
-          "models": [
-            "grok-4.7-high-fast",
-            "composer-2.5-fast"
           ],
           "effort": "medium",
           "concurrency": {
-            "maxInstances": 1
+            "maxInstances": 3
           },
           "retry": {
             "maxAttempts": 2,
             "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 1,
-            "reviewers": [
-              "prd-reviewer"
-            ]
-          }
-        },
-        "realign-run": {
-          "label": "Run Realigner",
-          "models": [
-            "grok-4.7-high-fast",
-            "composer-2.5-fast"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 1
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
           }
         },
         "ponytail": {
-          "label": "Ponytail Cross-checker",
+          "label": "Ponytail Reviewer",
           "models": [
             "grok-4.7-high-fast",
             "composer-2.5-fast"
@@ -169,131 +71,17 @@
           "retry": {
             "maxAttempts": 2,
             "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "pr-sequencer": {
-          "label": "PR Sequencer",
-          "models": [
-            "grok-4.7-high-fast",
-            "composer-2.5-fast"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 1
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 1,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "builder-frontend": {
-          "label": "Frontend Builder",
-          "models": [
-            "composer-2.5-fast",
-            "grok-4.7-high-fast"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 3
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 1,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "builder-backend": {
-          "label": "Backend Builder",
-          "models": [
-            "composer-2.5-fast",
-            "grok-4.7-high-fast"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 3
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 1,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "builder-infra": {
-          "label": "Infrastructure Builder",
-          "models": [
-            "composer-2.5-fast",
-            "grok-4.7-high-fast"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 2
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 1,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "final-reporter": {
-          "label": "Final Reporter",
-          "models": [
-            "composer-2.5-fast",
-            "grok-4.7-high-fast"
-          ],
-          "effort": "low",
-          "concurrency": {
-            "maxInstances": 1
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
           }
         }
       }
     },
     "cursor.heavy": {
       "label": "Cursor · Heavy",
-      "description": "Quality-first Cursor routing that promotes orchestration, planning, sequencing, building, and final synthesis.",
+      "description": "Quality-first Cursor routing that puts the strongest models on the domain model and the review.",
       "harness": "cursor",
       "mode": "heavy",
       "approvalCheckpoints": {
-        "technical-requirements": true,
-        "pr-sequence": true,
+        "domain-model": true,
         "each-pr": true
       },
       "publishedPack": "committed",
@@ -311,140 +99,41 @@
           "retry": {
             "maxAttempts": 3,
             "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 1,
-            "reviewers": [
-              "prd-reviewer"
-            ]
           }
         },
-        "prd-reviewer": {
-          "label": "PRD Reviewer",
+        "domain-modeler": {
+          "label": "Domain Modeler",
           "models": [
             "claude-opus-5-5-medium",
             "claude-sonnet-5-5-high"
           ],
-          "effort": "high",
+          "effort": "max",
           "concurrency": {
             "maxInstances": 1
           },
           "retry": {
             "maxAttempts": 3,
             "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
           }
         },
-        "discovery-frontend": {
-          "label": "Frontend Discovery",
-          "models": [
-            "grok-4.7-high-fast",
-            "gpt-5.6-sol-medium"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 3
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "discovery-backend": {
-          "label": "Backend Discovery",
-          "models": [
-            "grok-4.7-high-fast",
-            "gpt-5.6-sol-medium"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 3
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "discovery-infra": {
-          "label": "Infrastructure Discovery",
-          "models": [
-            "grok-4.7-high-fast",
-            "gpt-5.6-sol-medium"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 3
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "requirements-planner": {
-          "label": "Requirements Planner",
+        "builder": {
+          "label": "Builder",
           "models": [
             "claude-sonnet-5-5-high",
-            "gpt-5.6-sol-medium"
+            "gpt-5.6-sol-medium",
+            "composer-2.5-fast"
           ],
           "effort": "high",
           "concurrency": {
-            "maxInstances": 1
+            "maxInstances": 3
           },
           "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 2,
-            "reviewers": [
-              "prd-reviewer",
-              "ponytail"
-            ]
-          }
-        },
-        "realign-run": {
-          "label": "Run Realigner",
-          "models": [
-            "claude-sonnet-5-5-high",
-            "gpt-5.6-sol-medium"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 1
-          },
-          "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
+            "maxAttempts": 2,
+            "backoff": "linear"
           }
         },
         "ponytail": {
-          "label": "Ponytail Cross-checker",
+          "label": "Ponytail Reviewer",
           "models": [
             "claude-sonnet-5-5-high",
             "gpt-5.6-sol-medium"
@@ -454,138 +143,19 @@
             "maxInstances": 2
           },
           "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "pr-sequencer": {
-          "label": "PR Sequencer",
-          "models": [
-            "claude-sonnet-5-5-high",
-            "gpt-5.6-sol-medium"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 1
-          },
-          "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 2,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "builder-frontend": {
-          "label": "Frontend Builder",
-          "models": [
-            "claude-sonnet-5-5-high",
-            "gpt-5.6-sol-medium",
-            "composer-2.5-fast"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 3
-          },
-          "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 2,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "builder-backend": {
-          "label": "Backend Builder",
-          "models": [
-            "claude-sonnet-5-5-high",
-            "gpt-5.6-sol-medium",
-            "composer-2.5-fast"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 3
-          },
-          "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 2,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "builder-infra": {
-          "label": "Infrastructure Builder",
-          "models": [
-            "claude-sonnet-5-5-high",
-            "gpt-5.6-sol-medium",
-            "composer-2.5-fast"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 2
-          },
-          "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 2,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "final-reporter": {
-          "label": "Final Reporter",
-          "models": [
-            "claude-sonnet-5-5-high",
-            "gpt-5.6-sol-medium"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 1
-          },
-          "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 1,
-            "reviewers": [
-              "ponytail"
-            ]
+            "maxAttempts": 2,
+            "backoff": "linear"
           }
         }
       }
     },
     "cursor.simple": {
       "label": "Cursor · Simple",
-      "description": "Opus-led technical specifications and recovery with parallel Cursor implementation and Ponytail review.",
+      "description": "Opus models the domain and reviews; Cursor models build in parallel with no pause before each pull request.",
       "harness": "cursor",
       "mode": "simple",
       "approvalCheckpoints": {
-        "technical-requirements": true,
-        "pr-sequence": false,
+        "domain-model": true,
         "each-pr": false
       },
       "publishedPack": "committed",
@@ -602,15 +172,10 @@
           "retry": {
             "maxAttempts": 3,
             "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
           }
         },
-        "prd-reviewer": {
-          "label": "Opus Requirements Reviewer",
+        "domain-modeler": {
+          "label": "Opus Domain Modeler",
           "models": [
             "claude-opus-5-5-medium"
           ],
@@ -621,108 +186,20 @@
           "retry": {
             "maxAttempts": 2,
             "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
           }
         },
-        "discovery-frontend": {
-          "label": "Cursor Frontend Discovery",
+        "builder": {
+          "label": "Builder",
           "models": [
             "grok-4.7-high-fast"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 2
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "discovery-backend": {
-          "label": "Cursor Backend Discovery",
-          "models": [
-            "grok-4.7-high-fast"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 2
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "discovery-infra": {
-          "label": "Cursor Infrastructure Discovery",
-          "models": [
-            "grok-4.7-high-fast"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 2
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "requirements-planner": {
-          "label": "Opus Technical Spec Planner",
-          "models": [
-            "claude-opus-5-5-medium"
           ],
           "effort": "high",
           "concurrency": {
-            "maxInstances": 1
+            "maxInstances": 8
           },
           "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 1,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "realign-run": {
-          "label": "Opus Recovery Coordinator",
-          "models": [
-            "claude-opus-5-5-medium"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 1
-          },
-          "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
+            "maxAttempts": 2,
+            "backoff": "linear"
           }
         },
         "ponytail": {
@@ -737,124 +214,17 @@
           "retry": {
             "maxAttempts": 2,
             "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "pr-sequencer": {
-          "label": "Opus Spec Dependency Planner",
-          "models": [
-            "claude-opus-5-5-medium"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 1
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "builder-frontend": {
-          "label": "Cursor Frontend Builder",
-          "models": [
-            "grok-4.7-high-fast"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 8
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 2,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "builder-backend": {
-          "label": "Cursor Backend Builder",
-          "models": [
-            "grok-4.7-high-fast"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 8
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 2,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "builder-infra": {
-          "label": "Cursor Infrastructure Builder",
-          "models": [
-            "grok-4.7-high-fast"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 4
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 2,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "final-reporter": {
-          "label": "Opus Final Reporter",
-          "models": [
-            "claude-opus-5-5-medium"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 1
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
           }
         }
       }
     },
     "claude.normal": {
       "label": "Claude · Normal",
-      "description": "Balanced Claude routing with Opus coordination, Haiku discovery, and Sonnet planning and implementation.",
+      "description": "Balanced Claude routing: Opus coordinates and models the domain, Sonnet builds and reviews.",
       "harness": "claude",
       "mode": "normal",
       "approvalCheckpoints": {
-        "technical-requirements": true,
-        "pr-sequence": true,
+        "domain-model": true,
         "each-pr": true
       },
       "publishedPack": "committed",
@@ -872,15 +242,10 @@
           "retry": {
             "maxAttempts": 2,
             "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
           }
         },
-        "prd-reviewer": {
-          "label": "PRD Reviewer",
+        "domain-modeler": {
+          "label": "Domain Modeler",
           "models": [
             "opus",
             "sonnet"
@@ -892,203 +257,25 @@
           "retry": {
             "maxAttempts": 2,
             "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
           }
         },
-        "discovery-frontend": {
-          "label": "Frontend Discovery",
-          "models": [
-            "haiku",
-            "sonnet"
-          ],
-          "effort": "low",
-          "concurrency": {
-            "maxInstances": 2
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "discovery-backend": {
-          "label": "Backend Discovery",
-          "models": [
-            "haiku",
-            "sonnet"
-          ],
-          "effort": "low",
-          "concurrency": {
-            "maxInstances": 2
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "discovery-infra": {
-          "label": "Infrastructure Discovery",
-          "models": [
-            "haiku",
-            "sonnet"
-          ],
-          "effort": "low",
-          "concurrency": {
-            "maxInstances": 2
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "requirements-planner": {
-          "label": "Requirements Planner",
+        "builder": {
+          "label": "Builder",
           "models": [
             "sonnet",
             "opus"
           ],
           "effort": "medium",
           "concurrency": {
-            "maxInstances": 1
+            "maxInstances": 3
           },
           "retry": {
             "maxAttempts": 2,
             "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 1,
-            "reviewers": [
-              "prd-reviewer"
-            ]
-          }
-        },
-        "realign-run": {
-          "label": "Run Realigner",
-          "models": [
-            "sonnet",
-            "opus"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 1
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
           }
         },
         "ponytail": {
-          "label": "Ponytail Cross-checker",
-          "models": [
-            "sonnet",
-            "opus"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 1
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "pr-sequencer": {
-          "label": "PR Sequencer",
-          "models": [
-            "sonnet",
-            "opus"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 1
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 1,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "builder-frontend": {
-          "label": "Frontend Builder",
-          "models": [
-            "sonnet",
-            "opus"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 3
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 1,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "builder-backend": {
-          "label": "Backend Builder",
-          "models": [
-            "sonnet",
-            "opus"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 3
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 1,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "builder-infra": {
-          "label": "Infrastructure Builder",
+          "label": "Ponytail Reviewer",
           "models": [
             "sonnet",
             "opus"
@@ -1099,46 +286,18 @@
           },
           "retry": {
             "maxAttempts": 2,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 1,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "final-reporter": {
-          "label": "Final Reporter",
-          "models": [
-            "haiku",
-            "sonnet"
-          ],
-          "effort": "low",
-          "concurrency": {
-            "maxInstances": 1
-          },
-          "retry": {
-            "maxAttempts": 2,
             "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
           }
         }
       }
     },
     "claude.heavy": {
       "label": "Claude · Heavy",
-      "description": "Quality-first Claude routing that promotes critical reasoning to Opus and implementation to high-effort Sonnet.",
+      "description": "Quality-first Claude routing with maximum effort on the domain model and Opus on review.",
       "harness": "claude",
       "mode": "heavy",
       "approvalCheckpoints": {
-        "technical-requirements": true,
-        "pr-sequence": true,
+        "domain-model": true,
         "each-pr": true
       },
       "publishedPack": "committed",
@@ -1156,17 +315,10 @@
           "retry": {
             "maxAttempts": 3,
             "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 1,
-            "reviewers": [
-              "prd-reviewer"
-            ]
           }
         },
-        "prd-reviewer": {
-          "label": "PRD Reviewer",
+        "domain-modeler": {
+          "label": "Domain Modeler",
           "models": [
             "opus",
             "sonnet"
@@ -1178,244 +330,36 @@
           "retry": {
             "maxAttempts": 3,
             "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
           }
         },
-        "discovery-frontend": {
-          "label": "Frontend Discovery",
+        "builder": {
+          "label": "Builder",
           "models": [
             "sonnet",
-            "haiku"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 3
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "discovery-backend": {
-          "label": "Backend Discovery",
-          "models": [
-            "sonnet",
-            "haiku"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 3
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "discovery-infra": {
-          "label": "Infrastructure Discovery",
-          "models": [
-            "sonnet",
-            "haiku"
-          ],
-          "effort": "medium",
-          "concurrency": {
-            "maxInstances": 3
-          },
-          "retry": {
-            "maxAttempts": 2,
-            "backoff": "linear"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "requirements-planner": {
-          "label": "Requirements Planner",
-          "models": [
-            "opus",
-            "sonnet"
+            "opus"
           ],
           "effort": "high",
           "concurrency": {
-            "maxInstances": 1
+            "maxInstances": 3
           },
           "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 2,
-            "reviewers": [
-              "prd-reviewer",
-              "ponytail"
-            ]
-          }
-        },
-        "realign-run": {
-          "label": "Run Realigner",
-          "models": [
-            "opus",
-            "sonnet"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 1
-          },
-          "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
+            "maxAttempts": 2,
+            "backoff": "linear"
           }
         },
         "ponytail": {
-          "label": "Ponytail Cross-checker",
-          "models": [
-            "sonnet",
-            "opus"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 2
-          },
-          "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": false,
-            "maxCycles": 0,
-            "reviewers": []
-          }
-        },
-        "pr-sequencer": {
-          "label": "PR Sequencer",
+          "label": "Ponytail Reviewer",
           "models": [
             "opus",
             "sonnet"
           ],
           "effort": "high",
           "concurrency": {
-            "maxInstances": 1
-          },
-          "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 2,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "builder-frontend": {
-          "label": "Frontend Builder",
-          "models": [
-            "sonnet",
-            "opus"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 3
-          },
-          "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 2,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "builder-backend": {
-          "label": "Backend Builder",
-          "models": [
-            "sonnet",
-            "opus"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 3
-          },
-          "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 2,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "builder-infra": {
-          "label": "Infrastructure Builder",
-          "models": [
-            "sonnet",
-            "opus"
-          ],
-          "effort": "high",
-          "concurrency": {
             "maxInstances": 2
           },
           "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 2,
-            "reviewers": [
-              "ponytail"
-            ]
-          }
-        },
-        "final-reporter": {
-          "label": "Final Reporter",
-          "models": [
-            "sonnet",
-            "opus"
-          ],
-          "effort": "high",
-          "concurrency": {
-            "maxInstances": 1
-          },
-          "retry": {
-            "maxAttempts": 3,
-            "backoff": "exponential"
-          },
-          "reviewLoop": {
-            "enabled": true,
-            "maxCycles": 1,
-            "reviewers": [
-              "ponytail"
-            ]
+            "maxAttempts": 2,
+            "backoff": "linear"
           }
         }
       }

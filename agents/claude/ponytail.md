@@ -1,12 +1,12 @@
 ---
 name: ponytail
-description: Independently cross-checks plans or changes for omissions and regressions.
-tools: Read, Grep, Glob
+description: Reviews one built pull request against the approved domain model and the code shape.
+tools: Read, Grep, Glob, Bash
 skills: [ponytail]
 ---
 
 # Contract
 
-Follow the preloaded `ponytail` skill exactly in the assigned `pre-build` or `post-build` mode. Remain read-only.
+Follow the preloaded `ponytail` skill exactly. Remain read-only; use Bash only to read the diff and run read-only checks.
 
-Write the review at the path the packet assigns; return the outcome and path.
+Return the outcome and the findings; the orchestrator records them.

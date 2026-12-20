@@ -15,8 +15,8 @@ name only tools that have gone missing since.
 | Tool | Present when | Used for | Fallback |
 | --- | --- | --- | --- |
 | Herdr | `HERDR_ENV=1`, `herdr` is on `PATH`, and `herdr --version` succeeds | viewer tabs and panes for every tool below | print each path and the exact command the human can run |
-| glow | `glow` is on `PATH` | reading published files, PRDs, PR notes, and reports | print the path |
-| Skema | `skema --version` reports 0.3.3 or newer and the `skema-diagram` skill is listed; the Editor in Herdr also needs `pallas.skema` in `herdr plugin list` | design, domain model, and PR sequence diagrams | a Mermaid text diagram per [diagram-policy.md](diagram-policy.md), or none |
+| glow | `glow` is on `PATH` | reading the domain model, PRDs, and build reports | print the path |
+| Skema | `skema --version` reports 0.3.3 or newer and the `skema-diagram` skill is listed; the Editor in Herdr also needs `pallas.skema` in `herdr plugin list` | the domain model's input and output map | a Mermaid text diagram per [diagram-policy.md](diagram-policy.md), or none |
 | Hunk | `hunk` is on `PATH`, `hunk session --help` succeeds, and the `cli-hunk` skill is listed | code diffs | a plain diff summary: `git diff --stat` and the hunks that matter |
 | TTT | `ttt.editor` is in `herdr plugin list` and the `pallas-ttt` skill is listed | code a human reads or edits | name the file and line as `path:line` |
 
@@ -32,11 +32,9 @@ skills.
 
 Open a viewer only when a human is asked to read something now:
 
-- a PRD draft, technical spec, architecture overview, sequence, or PR note presented at
-  an approval checkpoint
-- a design diagram, once, when it is first created at a design stage
-- a PR's diff at its post-build review or per-PR approval
-- a final report
+- a PRD draft or the domain model presented for approval
+- the domain model's diagram, once, when it is first drawn
+- a pull request's diff once its review is accepted
 - a file a blocker or decision points at, or any file the human asks to see
 
 Do not open a viewer for every file written. Workers never open viewers; they return the
@@ -51,13 +49,10 @@ set to the target repository or the PR's worktree:
 | Content | Tab label | Viewer |
 | --- | --- | --- |
 | PRD draft | `<feature-slug> prd` | glow |
-| Technical spec | `<feature-slug> spec` | glow |
-| Architecture overview | `<feature-slug> architecture` | glow |
-| One design diagram | `<feature-slug> diagram <diagram-slug>` | Skema Editor |
-| Sequence | `<feature-slug> sequence` | glow |
-| PR note | `<feature-slug> pr-<nn>` | glow |
-| PR diff | `<feature-slug> pr-<nn> diff` | Hunk |
-| Final report | `<feature-slug> report` | glow |
+| Domain model | `<feature-slug> model` | glow |
+| Domain model diagram | `<feature-slug> map` | Skema Editor |
+| Build report | `<feature-slug> pull-request-<nn>` | glow |
+| Pull request diff | `<feature-slug> pull-request-<nn> diff` | Hunk |
 | Portfolio status | `portfolio` | glow |
 
 Labels are lowercase, stable for the whole run, and built from the feature slug and the

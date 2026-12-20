@@ -1,23 +1,13 @@
 # Pallas Agent Flow fixtures
 
-These compact scenarios exercise dependency planning and approval checkpoints and reviews. Each
-fixture contains a PRD-like input followed by the significant portion of the
-expected plan artifact. IDs are illustrative and assertions should compare
-relationships and states rather than array order unless `sequence` is present.
+Compact scenarios. Each gives an input and the significant part of the expected output.
+Compare relationships and states, not wording.
 
 | Fixture | Rule exercised |
 | --- | --- |
-| `backend-first-feature.md` | Provider precedes frontend consumer |
-| `frontend-first-no-op.md` | Explicit no-op permits frontend-first work |
-| `late-infrastructure.md` | Non-blocking infrastructure can land late |
-| `blocking-net-new-infrastructure.md` | New blocking infrastructure lands first |
-| `contract-migration.md` | Expand, migrate, then contract |
-| `failed-ponytail-review.md` | Failed required review blocks dependents |
-| `human-realignment.md` | Rename traceability and bounded design invalidation |
-| `architecture-documentation.md` | Run drafts and area-owned durable docs/ADRs |
-| `diagram-policy.md` | YAGNI diagram triggers, homes, PR DAG, and no-diagram case |
-| `human-readable-naming.md` | Readable names, paths, narration, and isolated approval |
-| `published-review-surface.md` | Committed spec, overview, sequence, and PR notes outside `.pallas-agent-flow/` |
-| `feature-glossary.md` | Glossary rows as the naming contract, meaning change as scope, export reconciliation |
-| `distill.md` | Decisions and approval reach the committed product log; run machinery and sources stay untouched |
+| `existing-model-mapped.md` | An existing model is reached with a pure mapper; nothing existing changes; one pull request |
+| `shape-change.md` | Mapping fails for a stated reason; the shape change is its own pull request, first, with its consumers |
+| `side-effects-at-the-edge.md` | One commented entry point per feature; hidden dependency injection in a helper is rejected |
+| `model-change-mid-run.md` | A human changes a signature during the build; only the pull requests it reaches go stale |
 | `terminal-tools.md` | Tool detection once per run, reused viewer tabs, no focus steal, fallbacks without Herdr |
+| `distill.md` | The product log entry written when a PRD is approved |

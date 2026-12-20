@@ -13,8 +13,9 @@ Native Cursor delegation remains the default.
 ## Adapter contract
 
 1. Create one Herdr workspace per Pallas Agent Flow run and use its root pane.
-2. Start one worker per packet. `worker` splits the largest pane in that tab, starts
-   Cursor Agent CLI with the packet's working directory and model, submits the packet
+2. Start one worker per delegated role. `worker` splits the largest pane in that tab,
+   starts Cursor Agent CLI with the worker's working directory and model, submits the
+   prompt file
    with `herdr agent prompt --wait`, and returns when the worker settles.
 3. `worker` exits non-zero when the worker ends `blocked` or the wait fails. Treat that
    as a recovery event, never success.
@@ -34,9 +35,9 @@ adapters/herdr/pallas-agent-flow-herdr.sh worker \
   --name build-api \
   --cwd /path/to/worktree \
   --model grok-4.7-high-fast \
-  --prompt-file /path/to/build-packet.md \
+  --prompt-file /path/to/run-root/prs/02-prompt.md \
   --run-id RUN_ID \
-  --packet-id PACKET_ID \
+  --packet-id PR-02 \
   --timeout 900000 &
 adapters/herdr/pallas-agent-flow-herdr.sh worker ... &
 wait
@@ -48,7 +49,7 @@ adapters/herdr/pallas-agent-flow-herdr.sh close --name build-api
 to detect completion of a prompt that was just sent; `worker` already waited.
 
 Do not close failed panes or delete failed worktrees during recovery. Herdr is the
-visibility and input layer; Pallas Agent Flow remains responsible for packets, reviews,
+visibility and input layer; Pallas Agent Flow remains responsible for the domain model, reviews,
 commits, and recovery decisions.
 
 Run `adapters/herdr/check.sh` after changing the script. It uses a fake `herdr`.

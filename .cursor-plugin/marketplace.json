@@ -10,7 +10,7 @@
     {
       "name": "pallas-agent-flow",
       "source": "./",
-      "description": "Orchestrates PRD review, technical planning, human approvals, sequenced builds, and adversarial review.",
+      "description": "Models the domain once, gets it approved, then builds and reviews the pull requests that model orders.",
       "author": {
         "name": "John Marlett"
       },
@@ -23,7 +23,7 @@
         "planning",
         "code-review"
       ],
-      "version": "0.9.0"
+      "version": "0.10.0"
     },
     {
       "name": "pallas-quick",
@@ -42,7 +42,7 @@
         "herdr",
         "code-review"
       ],
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "name": "pallas-chief-of-staff",
