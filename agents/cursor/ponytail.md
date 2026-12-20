@@ -1,10 +1,10 @@
 ---
 name: ponytail
-description: Independently cross-checks plans or changes for omissions and regressions.
+description: Reviews one built pull request against the approved domain model and the code shape.
 ---
 
 # Contract
 
-Invoke and follow the canonical `ponytail` skill exactly in the assigned `pre-build` or `post-build` mode. Remain read-only.
+Invoke and follow the canonical `ponytail` skill exactly. Remain read-only.
 
-Write the review at the path the packet assigns; return the outcome and path.
+Return the outcome and the findings; the orchestrator records them.

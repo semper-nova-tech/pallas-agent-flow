@@ -45,8 +45,8 @@ Use these modes in `in-progress.md` only. They are not run statuses.
 | `idea` | Named on the roadmap. No PRD file in the harvest. |
 | `drafting` | A PRD file exists, and this machine has no approval record for it. |
 | `ready` | An approval record on this machine says `approved`, and the PRD is not on the default branch. |
-| `discovery` | A PRD exists, and the feature pack or local run is still in planning. No `sequence.md` yet, or the published `Status:` is `planned`, or the local run phase is `intake`, `technical-specs`, or `spec-review`. |
-| `building` | `sequence.md`, a PR note, an implementation branch, or an open implementation pull request exists, and the work is not finished. |
+| `discovery` | A PRD exists, and its domain model is not approved yet. No `domain-model.md`, or its `Status:` is `draft`, or the local run status is `modeling` or `awaiting-approval`. |
+| `building` | The domain model's `Status:` is `approved`, or an implementation branch or open implementation pull request exists, and the work is not finished. |
 | `blocked` | The harvest names a blocker and the smallest action that clears it. |
 
 A PRD on the default branch is in the portfolio. A PRD that exists only on
@@ -64,21 +64,21 @@ out other branches, create worktrees, push, or open a pull request.
    present and say the remote was not refreshed.
 3. List committed portfolio paths without checking them out:
    `git ls-tree -r --name-only <origin/default> -- product docs/features`.
-   Read each `product/prds/*.md` and each `docs/features/*/README.md` `Status:`
+   Read each `product/prds/*.md` and each `docs/features/*/domain-model.md` `Status:`
    line with `git show <origin/default>:<path>`. For each PRD, check that
    `product/log.md` on the default branch has an entry heading naming its slug.
    A PRD with none gets the extra next step: distill on the machine that holds
    its run root, per the [distill policy](../orchestrate-feature/references/distill.md).
 4. List local worktrees with `git worktree list --porcelain`. In each worktree,
    note branch, dirty state, and any `product/prds/*.md` or
-   `docs/features/<slug>/` files. A pack with no `sequence.md`, a `Status:` of
-   `planned`, or a local `run.md` whose `current-phase` is `intake`,
-   `technical-specs`, or `spec-review` is `discovery`.
+   `docs/features/<slug>/` files. No `domain-model.md`, a `Status:` of `draft`,
+   or a local `run.md` whose `status` is `modeling` or `awaiting-approval` is
+   `discovery`.
 5. For each remote branch other than the default, run
    `git diff --name-only <origin/default>...<branch> -- product/prds docs/features`.
    Record a branch only when that diff is non-empty. Read the changed PRD and
-   the pack `Status:` line with `git show`. A pack that has no `sequence.md` is
-   `discovery`. Do not inspect branches with no product or feature-doc diff.
+   the domain model's `Status:` line with `git show`. A feature with no
+   `domain-model.md` is `discovery`. Do not inspect branches with no product or feature-doc diff.
 6. When `herdr` is on `PATH`, run `herdr worktree list`. Match each path or
    branch to the git harvest. If the command fails, record Herdr as unavailable
    and continue. Do not create or remove a Herdr worktree.
@@ -108,7 +108,7 @@ It is not a reason to rewrite the rest of the roadmap.
 
 ## Next step for each stage
 
-Read the PRD and the feature-pack files far enough to pick the stage. Then
+Read the PRD and the domain model far enough to pick the stage. Then
 name the next step for that stage. Do not collapse several items into one
 action.
 
@@ -117,8 +117,8 @@ action.
 | `idea` | No files yet. Next is `product-spec` when the human wants to start it. |
 | `drafting` | Continue the interview, or ask for approval of the current draft. |
 | `ready` | Open a pull request onto the default branch with `product/prds/<slug>.md` and the glossary or persona rows the interview changed. |
-| `discovery` | Continue `orchestrate-feature` through technical specs and the requirements checkpoint. Do not start builds. |
-| `building` | Name the open pull request, or the next PR note that has no open pull request. One next step per PR. |
+| `discovery` | Continue `orchestrate-feature` through the domain model and its approval. Do not start builds. |
+| `building` | Name the open pull request, or the next pull request in the domain model's order that has none. One next step per PR. |
 | `blocked` | The smallest action that clears the blocker. |
 
 ## Land a ready PRD

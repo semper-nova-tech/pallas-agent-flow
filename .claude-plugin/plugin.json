@@ -1,7 +1,7 @@
 {
   "name": "pallas-agent-flow",
   "displayName": "Pallas Agent Flow",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Preset-driven multi-agent delivery flow for Claude Code.",
   "author": {
     "name": "jmarlett93",
@@ -15,20 +15,11 @@
   ],
   "skills": "./skills/",
   "agents": [
-    "./agents/claude/builder-backend.md",
-    "./agents/claude/builder-frontend.md",
-    "./agents/claude/builder-infra.md",
-    "./agents/claude/discovery-backend.md",
-    "./agents/claude/discovery-frontend.md",
-    "./agents/claude/discovery-infra.md",
-    "./agents/claude/final-reporter.md",
+    "./agents/claude/builder.md",
+    "./agents/claude/domain-modeler.md",
     "./agents/claude/orchestrator.md",
     "./agents/claude/ponytail.md",
     "./agents/claude/product-spec.md",
-    "./agents/claude/project-manager.md",
-    "./agents/claude/pr-sequencer.md",
-    "./agents/claude/prd-reviewer.md",
-    "./agents/claude/realign-run.md",
-    "./agents/claude/requirements-planner.md"
+    "./agents/claude/project-manager.md"
   ]
 }

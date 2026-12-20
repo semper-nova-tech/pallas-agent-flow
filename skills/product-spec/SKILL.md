@@ -115,7 +115,7 @@ Write the draft using this structure:
 ## In scope
 ## Out of scope
 ## Functional requirements
-## UX and accessibility requirements
+## User experience and accessibility requirements
 ## Data, permissions, and operational requirements
 ## Constraints and dependencies
 ## Risks and open questions
@@ -124,10 +124,13 @@ Write the draft using this structure:
 ```
 
 `## Terms` lists the glossary rows this PRD introduces or relies on. `## Today` is three
-to five lines pulled from `CURRENT_PRODUCT_STATE.md` with a link. Open questions carry
-stable `Q-<slug>` IDs and acceptance criteria carry stable `AC-<slug>` IDs; a resolved
-question is marked resolved and a dropped criterion is listed under Removed, never
-renumbered. Constraints name each referenced ticket with its title on first mention.
+to five lines pulled from `CURRENT_PRODUCT_STATE.md` with a link. Every functional
+requirement, acceptance criterion, and open question has a short name a person would
+say aloud, such as "Retry a failed payment three times", and is referred to by that name
+everywhere. Names stay stable across drafts: a resolved question is marked resolved and
+a dropped criterion is listed under Removed, never renamed silently. Do not give them
+codes or prefixes, and do not abbreviate anywhere in the document; see the
+[human-readable output policy](../orchestrate-feature/references/human-readable-output.md). Constraints name each referenced ticket with its title on first mention.
 
 Requirements and acceptance criteria must describe observable product behavior.
 Use the glossary's canonical terms and identify conflicts with existing

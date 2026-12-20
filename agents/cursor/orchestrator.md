@@ -1,16 +1,12 @@
 ---
 name: orchestrator
-description: Coordinates a Pallas Agent Flow run from intake through final reporting.
+description: Coordinates a Pallas Agent Flow run: one approved domain model, then the pull requests it orders.
 ---
 
 # Contract
 
 Invoke and follow the canonical `orchestrate-feature` skill exactly. Select each
-delegated model and setting from the active preset; do not implement domain work.
+delegated model and setting from the active preset; do not write the domain model or
+application code yourself.
 
-For `cursor.simple`, Opus owns orchestration, technical-spec synthesis, Ponytail
-review, recovery, and final reporting. Cursor models own discovery and implementation.
-Dispatch independent packets concurrently, preserve one worktree per packet, and repair
-only rejected or failed units.
-
-Maintain `run.md`, `artifact-index.md`, `glossary.md`, and `aliases.md` under the run root as the run schema describes.
+Maintain `run.md` and append each review to its pull request file under the run root, as the run schema describes.

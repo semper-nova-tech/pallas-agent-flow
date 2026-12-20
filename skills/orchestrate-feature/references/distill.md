@@ -3,13 +3,12 @@
 The run root is local, gitignored evidence. Decisions, approvals, and what is still open
 must outlive it. Distill copies only those into the committed product log at
 `product/log.md`, so another machine, a later run, or a person reading the repository can
-resolve every `D-` and `Q-` a PRD or published pack cites.
+find every decision and open question a product spec or domain model names.
 
 ## When
 
 - `product-spec`: once, right after the human approves a PRD version.
-- `orchestrate-feature`: at every terminal state, after `final-report` returns its log
-  entry. That includes `parked`, `pivoted`, `abandoned`, and `failed`.
+- `orchestrate-feature`: when a run closes as `completed`, `parked`, or `abandoned`.
 
 A run that ends without a log entry has not finished.
 
@@ -19,7 +18,7 @@ Append to `product/log.md`. Create it from `templates/product/LOG.md` when it is
 The log is append-only: never edit or reorder an earlier entry. A correction is a new
 entry that names the entry it corrects.
 
-Commit the entry on the branch that carries the PRD or the published pack, so it lands on
+Commit the entry on the branch that carries the PRD or the domain model, so it lands on
 the default branch together with them. For `product-spec`, use a separate commit after
 the approved commit (`prd(<feature-slug>): log v<n> approval`), so the approved PRD
 commit stays byte-for-byte what was approved.
@@ -32,30 +31,30 @@ commit stays byte-for-byte what was approved.
 Approval: "<the human's exact words>" (<artifact path> v<n> @ <commit>)
 
 Decisions:
-- D-<id> <one-line decision, in the human's words when a human made it> → <section or artifact it changed>
+- <name of the decision>: <one line, in the human's words when a human made it> → <section or file it changed>
 
 Removed:
-- <requirement, story, or criterion dropped> (D-<id>)
+- <requirement, story, or criterion dropped> (by the decision "<name>")
 
 Open:
-- Q-<slug> <question> (blocks product behavior: yes | no)
+- <short name of the question>: <question> (blocks product behavior: yes | no)
 - Risk: <one line>
 
-Evidence: <PRD path@commit>, <published pack path>, <pull request links>
+Evidence: <PRD path@commit>, <domain model path>, <pull request links>
 ```
 
-`<event>` is `prd-approved` for `product-spec`. For a run, it is the final-report
-outcome: `completed`, `partially-completed`, `parked`, `pivoted`, `abandoned`,
-`blocked`, or `failed`. Omit an empty section rather than writing "none", except Removed
+`<event>` is `prd-approved` for `product-spec`. For a run, it is the closing
+status: `completed`, `parked`, or `abandoned`. Omit an empty section rather than writing "none", except Removed
 when the shape rules of `product-spec` require it.
 
 The heading keeps the `## [` prefix so `grep "^## \[" product/log.md` lists every entry.
 
-## Decision IDs
+## Decision names
 
-`D-` and `Q-` IDs are scoped to their feature slug. Inside its own PRD or pack, cite
-`D-1.3`. Anywhere else, cite `<feature-slug> D-1.3`. Distill copies IDs unchanged and
-never renumbers them.
+A decision or open question is known by its name, and names are unique within one
+feature. Anywhere outside its own product spec or domain model, say the feature first:
+"checkout retry: Retry three times, then show a contact link". Distill copies names
+unchanged.
 
 ## Keep and drop
 
@@ -63,7 +62,7 @@ never renumbers them.
 | --- | --- |
 | Every decision a human made, and every decision that changed scope or a requirement | Tool detection, machine names, and absolute or run-root paths |
 | The human's exact approval text and the approved version and commit | Review findings that were resolved without a decision |
-| Requirements, stories, or criteria removed, with their decision | Draft-by-draft notes, packets, transcripts, and invalidation logs |
+| Requirements, stories, or criteria removed, with their decision | Draft-by-draft notes, build reports, and transcripts |
 | Open questions and risks that are still unresolved | Anything the human marked private |
 
 The log is committed and may be public. Never copy secrets, credentials, or customer data
