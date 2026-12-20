@@ -1,14 +1,22 @@
 ---
 name: diff-code-review
-description: Reviews one pull request or branch from the terminal without touching the user's checkout. Pulls it into a worktree, diagrams the changed code by package with Skema, reviews it for architectural simplicity and naming, and compacts the findings into a rename and simplification table plus line-by-line comments. Posts to the PR only after the user picks root-level or line-by-line. Uses Hunk to walk the diff and hold inline notes when it is installed. Never edits the code under review. Use for "review PR 123", "review this branch", or a pull request URL.
+description: Reviews one pull request or branch from the terminal without touching the user's checkout. Pulls it into a worktree, diagrams the changed code by package with Skema, reviews it for domain (the right home for the code, side effects at the edge, no hidden dependency injection), simplicity, and naming, and compacts the findings into a domain read, one table, and line-by-line comments, each with a small suggested change. Posts to the PR only after the user picks root-level or line-by-line. Uses Hunk to walk the diff and hold inline notes when it is installed. Never edits the code under review. Use for "review PR 123", "review this branch", or a pull request URL.
 ---
 
 # Diff code review
 
-This skill reviews one change for shape and names, all in the terminal: no artifact, web
+This skill reviews one change for its domain, its shape, and its names, all in the
+terminal: no artifact, web
 page, or doc. It reads the code and never edits it. Diagrams, notes, and comment payloads
 go to the session's scratch folder (or `mktemp -d`), never into the worktree. Nothing
 reaches the pull request until the user says how to post it.
+
+The domain review comes first and matters most. It asks whether the code is in the right
+place, whether an existing model already covers it, and whether side effects sit at the
+edge of the feature with a comment saying why, per
+[references/code-shape.md](references/code-shape.md). When they do not, it says so as
+architecture commentary and suggests the smallest change that would fix it, never a
+redesign.
 
 It does not hunt for correctness bugs. When the user seems to expect that, say so and
 point them to the harness's bug review.
@@ -31,7 +39,7 @@ including an install the `skema-diagram` skill offers.
 | --- | --- |
 | Map packages, entry points, and imports around the changed files | `map-repo` |
 | Find every caller of an export a finding renames | `find-call-sites` |
-| Review the diff through one lens, `simplicity` or `naming` | `review-diff-lens` |
+| Review the diff through one lens: `domain`, `simplicity`, or `naming` | `review-diff-lens` |
 
 ## Steps
 
@@ -57,7 +65,8 @@ including an install the `skema-diagram` skill offers.
    with unchanged neighbors collapsed to one Node per package:
    - **Code flow:** entry point to effect through the functions the change adds, edits,
      or calls. One Separator per package boundary. Say `new` or `changed` in the Node
-     description.
+     description, and `pure` or `side effect`. A side effect that is not in the entry
+     point's Node is the first thing the domain review looks at.
    - **Inheritance and dependency:** changed classes, interfaces, and modules, with
      Edges for extends, implements, and imports across packages. Mark an Edge that
      points the wrong way across a boundary.
@@ -65,15 +74,19 @@ including an install the `skema-diagram` skill offers.
    With Skema, write `flow.json` and `inheritance.json` to the scratch folder and follow
    `skema-diagram` through render and the visual check. Pass the Node list to step 3: a
    Node with one Edge in and one out that adds nothing is a layer to question.
-3. **Review the shape and names.** Run `review-diff-lens` twice in parallel, once with
-   `simplicity` and once with `naming`. Give each the worktree, the range, the Node
-   list, and the paths of the repository's agent instructions and standards docs.
+3. **Review the domain, the shape, and the names.** Run `review-diff-lens` three times
+   in parallel, with `domain`, `simplicity`, and `naming`. Give each the worktree, the
+   range, the Node list, the path of [references/code-shape.md](references/code-shape.md),
+   and the paths of the repository's agent instructions and standards docs.
 4. **Verify each finding.** Open its `path:line` in the worktree. Keep it only when the
    quoted code matches, the line is in the diff (or it is marked outside the diff), and
    the repository's own conventions do not already allow it. For a rename of an export,
    run `find-call-sites` and note the caller count. Merge duplicates.
-5. **Write the table** of renames, simplifications, and folder moves, in the format in
-   [references/review-output.md](references/review-output.md).
+5. **Write the domain read and the table**, in the format in
+   [references/review-output.md](references/review-output.md). The domain read says, for
+   each library the change touches, whether it is feature or shared code, where its
+   entry point is, and whether its side effects are at the edge. Domain findings come
+   first in the table, then simplifications, renames, and folder moves.
 6. **Write the line comments** in the same reference's format. With a live Hunk session
    on the worktree, place them as one `hunk session comment apply` batch and navigate to
    the first one. With no session, give the user the `hunk diff` command to open one.
@@ -99,7 +112,7 @@ End with:
 Reviewed: <PR or branch> at <short sha>, <files> files, +<added> −<deleted>
 Worktree: <path> (remove with `git worktree remove <path>`)
 Diagrams: <file paths, or inline>
-Findings: <renames> renames, <simplifications> simplifications, <moves> folder moves
+Findings: <domain> domain, <simplifications> simplifications, <renames> renames, <moves> folder moves
 Posted: <URL, or not posted>
 Missing tools: <names, or none>
 ```

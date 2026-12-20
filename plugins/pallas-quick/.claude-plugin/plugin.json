@@ -1,8 +1,8 @@
 {
   "name": "pallas-quick",
   "displayName": "Pallas Quick",
-  "version": "0.2.0",
-  "description": "Lightweight mode for one-PR changes (Sonnet builds, Haiku searches and audits, Opus signs off) and a read-only diff code review.",
+  "version": "0.3.0",
+  "description": "Lightweight mode for one-pull-request changes written to the code shape (pure functions, side effects at the edge), and a read-only review of a diff's domain, simplicity, and naming.",
   "author": {
     "name": "jmarlett93",
     "url": "https://github.com/jmarlett93"
